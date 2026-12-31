@@ -1,0 +1,63 @@
+/* Homepage intro (js/logo-intro.js): the logo opens like a book, then travels to its place in the header.
+   .intro-on is only ever added by the script, so without it nothing here is hidden. */
+.intro-on .site-header .brand,
+.intro-on .site-header .site-nav,
+.intro-on .site-header__inner > button,
+.intro-on .site-header__inner > .site-nav__cta--bar,
+.intro-on .hero [data-reveal],
+.intro-on main > :not(.hero) {
+  opacity: 0;
+}
+
+/* The intro brings the hero in itself: its usual arrival must not play too, during or after */
+html.intro-played .hero [data-reveal],
+html.intro-played .hero [data-reveal="media"] img {
+  animation: none;
+}
+
+html.intro-played:not(.intro-on) .hero [data-reveal] {
+  opacity: 1;
+}
+
+.intro-logo {
+  position: fixed;
+  z-index: 120;
+  transform-origin: 0 0;
+  perspective: 420px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.intro-logo svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 43.0392px;
+  height: 53.1819px;
+  overflow: visible;
+}
+
+.intro-logo__page {
+  fill: #413f3b;
+  transform-origin: 50.3% 50%;   /* the spine */
+}
+
+html[data-theme="dark"] .intro-logo__page {
+  fill: #fff;
+}
+
+.intro-logo__leaves {
+  fill: #95b97b;
+}
+
+.intro-logo__leaves path {
+  transform-origin: 430px 440px;   /* where the leaves meet the book */
+}
+
+.intro-logo .brand__line {
+  overflow: hidden;
+}
+
+.intro-logo .brand__line span {
+  display: block;
+}
