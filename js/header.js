@@ -80,8 +80,7 @@
 // smooth scroll for in-page links (offset by the fixed header through scroll-margin-top).
 (function () {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  // The pages; not the phone menu's Contact us, which opens the form and is never the active page
-  const navLinks = [...document.querySelectorAll(".site-nav__link:not([href$='#contact'])")];
+  const navLinks = [...document.querySelectorAll(".site-nav__link")];
 
   const pagePath = (path) => path.replace(/index\.html$/, "");
   // The same page and the same thing on it: article.html?topic=2 is another article, not this one
