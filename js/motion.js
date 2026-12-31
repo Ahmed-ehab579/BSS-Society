@@ -150,6 +150,9 @@
       if (holdLength && target >= total) idle = setTimeout(release, 200);
     }
     window.addEventListener("scroll", request, { passive: true });
+    // A press may start a scroll (Home in the menu, a link to a section): wait again before letting go of
+    // the space, because moving the page in that first moment would stop the scroll partway.
+    ["click", "keydown", "wheel", "touchstart"].forEach((name) => window.addEventListener(name, () => { if (idle) request(); }, { capture: true, passive: true }));
     // Phones fire resize when the address bar hides: only a real width change lays the hold out again
     let width = window.innerWidth;
     window.addEventListener("resize", () => {
