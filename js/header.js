@@ -77,6 +77,8 @@
   const navLinks = [...document.querySelectorAll(".site-nav__link")];
 
   const pagePath = (path) => path.replace(/index\.html$/, "");
+  // The same page and the same thing on it: article.html?topic=2 is another article, not this one
+  const isThisView = (link) => isThisPage(link) && link.search === location.search;
   const isThisPage = (link) =>
     link.origin === location.origin && pagePath(link.pathname) === pagePath(location.pathname);
   // The link for this page, or for pages with no link of their own the section their markup marks
@@ -158,7 +160,7 @@
   const desktopNav = window.matchMedia("(min-width: 900px)");
   let leaving = false;
   navLinks.forEach((link) => link.addEventListener("click", (event) => {
-    if (isThisPage(link) || event.defaultPrevented || event.button !== 0 ||
+    if (isThisView(link) || event.defaultPrevented || event.button !== 0 ||
       event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     try { sessionStorage.setItem(LAST_KEY, link.dataset.label); } catch (error) { /* storage unavailable */ }
     if (!desktopNav.matches || reduceMotion.matches || link === indicatorLink) return;
@@ -193,7 +195,7 @@
 
   document.addEventListener("click", (event) => {
     const link = event.target.closest("a[href]");
-    if (!link || !isThisPage(link) || event.defaultPrevented ||
+    if (!link || !isThisView(link) || event.defaultPrevented ||
       event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
     const target = link.hash ? document.getElementById(link.hash.slice(1)) : document.body;
@@ -203,6 +205,7 @@
     const behavior = reduceMotion.matches ? "auto" : "smooth";
     if (target === document.body) window.scrollTo({ top: 0, behavior });
     else target.scrollIntoView({ behavior, block: "start" });
-    history.pushState(null, "", link.hash || pagePath(location.pathname));
+    if (link.matches(".skip-link")) target.focus({ preventScroll: true });
+    history.pushState(null, "", link.hash || pagePath(location.pathname) + location.search);
   });
 })();

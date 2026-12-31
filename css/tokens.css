@@ -12,6 +12,7 @@
   --surface-card-hover: #dedace;
   --surface-card-pressed: #d2cdc0;
   --surface-dark: #3b3b3b;            /* primary buttons, dark chips */
+  --surface-dark-hover: #575757;      /* primary buttons under the pointer */
   --surface-dark-pressed: #232323;
   --surface-footer: #2e2e2e;
   --surface-banner: #5a5a5a;
@@ -21,8 +22,8 @@
   /* Text (d2) */
   --text-strong: #272727;             /* headings, titles, nav */
   --text: #3b3b3b;                    /* default text, labels, links */
-  --text-body: #626262;               /* paragraphs, descriptions */
-  --text-muted: #8e8e8e;              /* captions, eyebrows, hints */
+  --text-body: #575757;               /* paragraphs, descriptions */
+  --text-muted: #636363;              /* captions, eyebrows, hints */
   --text-on-dark: #ffffff;
   --text-on-dark-muted: #c6c6c6;      /* secondary text on photos and dark panels */
   --text-wordmark: #282828;           /* logo only */

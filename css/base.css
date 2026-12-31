@@ -34,6 +34,34 @@ a {
   text-decoration: none;
 }
 
+/* Skip to content: the first Tab stop on every page, hidden until the keyboard reaches it */
+.skip-link {
+  position: fixed;
+  top: var(--scale-300);
+  left: var(--scale-400);
+  z-index: 300;
+  padding: var(--scale-300) var(--scale-600);
+  border-radius: var(--radius-pill);
+  background: var(--text-strong);
+  color: var(--surface-page);
+  font-size: var(--label-l-size);
+  line-height: var(--label-l-line);
+  font-weight: var(--label-weight);
+}
+
+.skip-link:not(:focus) {
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  outline: 2px solid var(--border-strong);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -253,6 +281,13 @@ a {
   }
 }
 
+/* Very small phones: less side padding, so long labels fit */
+@media (max-width: 374px) {
+  .btn--large {
+    padding-inline: var(--scale-300);
+  }
+}
+
 /* Secondary on dark (Regular): 16px side padding, Label M, stroke inside */
 .btn--secondary-on-dark {
   height: 48px;
@@ -295,10 +330,15 @@ a {
 }
 
 /* Button states.
-   Primary: hover only runs the arrow slide, the colour stays; pressing darkens the background.
+   Primary: a lighter charcoal on hover (parchment turns white in dark mode), and the arrow slides if
+   there is one; pressing darkens the background.
    Outline: empty by default, green on hover, a darker green when pressed.
    Hover applies to pointer devices only, so taps don't leave it stuck on. */
 @media (hover: hover) {
+  .btn--primary:hover:not(:disabled, .is-sent, .is-loading) {
+    background: var(--surface-dark-hover);
+  }
+
   .btn--primary:hover .btn__arrow-track,
   .btn--primary:active .btn__arrow-track {
     transform: translateY(-35px);
@@ -328,7 +368,7 @@ a {
   filter: brightness(0) invert(0.23);
 }
 
-.btn--primary:active {
+.btn--primary:active:not(:disabled, .is-sent, .is-loading) {
   background: var(--surface-action-primary-pressed);
 }
 

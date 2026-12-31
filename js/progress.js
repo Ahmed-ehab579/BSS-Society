@@ -86,7 +86,7 @@
       pct: topic.pct || 0,
       // Its turn has come: every earlier topic is completed.
       inSequence: Boolean(previousDone),
-      // Open to read: its turn has come, or the reader unlocked it on purpose ("Unlock this article anyway").
+      // Open to read: its turn has come, or the reader unlocked it on purpose ("Unlock anyway").
       // Completing a topic out of order never opens the next one: that still needs all earlier topics.
       unlocked: Boolean(previousDone || topic.manual),
     };

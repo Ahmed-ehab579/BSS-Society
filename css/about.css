@@ -198,6 +198,13 @@
     opacity: 1;
   }
 
+  /* Large touch screens can't hover: the description is always there */
+  @media (hover: none) {
+    .commitment .benefit-card__text {
+      opacity: 1;
+    }
+  }
+
   /* Keyboard users moving through the section see every description */
   .commitment:focus-within .benefit-card__content {
     transform: none;
@@ -597,8 +604,7 @@
       box-shadow var(--motion-duration-art) var(--motion-ease-expand);
   }
 
-  /* The card in the middle of the screen: darker and lifted. Shadow only, no movement, so the card
-     keeps its exact position for the scroll stops in js/about.js. */
+  /* The card in the middle of the screen: darker and lifted. Shadow only, no movement. */
   .journey-step.is-active {
     background: var(--surface-cards-hovered-neutral);
     box-shadow: var(--shadow-menu);

@@ -12,25 +12,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..700&display=swap">
-  <link rel="stylesheet" href="css/tokens.css?v=54">
-  <link rel="stylesheet" href="css/base.css?v=19">
+  <link rel="stylesheet" href="css/tokens.css?v=55">
+  <link rel="stylesheet" href="css/base.css?v=20">
   <link rel="stylesheet" href="css/contact-dialog.css?v=4">
   <link rel="stylesheet" href="css/header.css?v=16">
   <link rel="stylesheet" href="css/saved-menu.css?v=15">
   <link rel="stylesheet" href="css/language.css?v=12">
   <link rel="stylesheet" href="css/resource-card.css?v=9">
-  <link rel="stylesheet" href="css/book.css?v=20">
+  <link rel="stylesheet" href="css/book.css?v=21">
   <link rel="stylesheet" href="css/carousel.css?v=6">
   <link rel="stylesheet" href="css/preview.css?v=41">
   <link rel="stylesheet" href="css/share.css?v=5">
   <link rel="stylesheet" href="css/done.css?v=23">
   <link rel="stylesheet" href="css/footer.css?v=6">
   <link rel="stylesheet" href="css/motion.css?v=6">
-  <link rel="stylesheet" href="css/theme.css?v=7">
-  <link rel="stylesheet" href="css/tips.css?v=1">
-  <script src="js/motion.js?v=5"></script>
+  <link rel="stylesheet" href="css/theme.css?v=8">
+  <link rel="stylesheet" href="css/tips.css?v=2">
+  <script src="js/motion.js?v=6"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand" href="index.html" aria-label="Best Speech Society — Home">
@@ -89,7 +90,7 @@
   <div class="menu-backdrop" aria-hidden="true"></div>
 
   <!-- A material's own page (phones open this instead of the overlay): filled by js/preview.js from ?id= -->
-  <main class="page material-page">
+  <main id="main" tabindex="-1" class="page material-page">
     <div class="container material-shell">
       <a class="back-link book-back" href="library.html" data-material-back>
         <img src="assets/icons/arrow-left.svg" width="24" height="24" alt="">
@@ -162,10 +163,10 @@
 
   <script src="js/base.js?v=3"></script>
   <script src="js/saved.js?v=3"></script>
-  <script src="js/header.js?v=11"></script>
-  <script src="js/language.js?v=6"></script>
+  <script src="js/header.js?v=12"></script>
+  <script src="js/language.js?v=7"></script>
   <script src="js/saved-menu.js?v=10"></script>
-  <script src="js/tips.js?v=1"></script>
+  <script src="js/tips.js?v=2"></script>
   <script src="js/download-fill.js"></script>
   <script src="js/resource-card.js?v=11"></script>
   <script src="js/library.js?v=11"></script>
@@ -177,6 +178,5 @@
   <script src="js/send-button.js?v=3"></script>
   <script src="js/contact-dialog.js?v=2"></script>
   <script src="js/forms.js?v=4"></script>
-  <script src="js/smooth-scroll.js?v=4"></script>
 </body>
 </html>
