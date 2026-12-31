@@ -32,6 +32,7 @@
   const queue = [];             // { id, target, opts } waiting for the current tip to close
 
   function blocked(target) {
+    if (document.documentElement.classList.contains("is-menu-open")) return true;   // the phone menu covers the page
     // A modal (preview, language sheet, Saved menu…) covers the page: wait unless the target is inside it
     const modal = document.querySelector("dialog:modal");
     if (modal && !modal.contains(target)) return true;
