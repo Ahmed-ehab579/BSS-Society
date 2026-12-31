@@ -14,7 +14,10 @@ html[data-theme="dark"] {
   --surface-card-hover: #292e26;
   --surface-card-pressed: #31372d;
   --surface-dark: #353b31;            /* dark chips keep white text */
+  --surface-dark-hover: #ffffff;      /* the parchment button under the pointer */
   --surface-dark-pressed: #2a2f27;
+  --surface-action-outline-pressed: #4a6339;   /* pressed or chosen: deep enough for light text */
+  --color-error: var(--color-error-on-dark);
   --surface-footer: #0f110e;          /* the footer sinks below the page, as it does in light */
   --surface-banner: #2a2e27;
   --surface-overlay: rgba(0, 0, 0, 0.6);
@@ -27,7 +30,7 @@ html[data-theme="dark"] {
   --text-strong: #ede9df;
   --text: #dcd8cd;
   --text-body: #aba89e;
-  --text-muted: #85837a;
+  --text-muted: #98968c;
   --text-wordmark: #ede9df;
   --display-color: rgba(237, 233, 223, 0.28);
 
@@ -57,7 +60,7 @@ html[data-theme="dark"] .btn--primary {
   color: var(--surface-page);
 }
 
-html[data-theme="dark"] .btn--primary:active {
+html[data-theme="dark"] .btn--primary:active:not(:disabled, .is-sent, .is-loading) {
   background: #d4cfc2;
 }
 
@@ -365,7 +368,22 @@ html[data-theme="dark"] :is(.language-sheet__grabber, .saved-sheet__grabber) {
   animation: none;
 }
 
-/* Arrows inside primary buttons stay dark on the parchment button (after the icon rule above) */
-html[data-theme="dark"] .btn--primary img {
+/* Icons inside primary buttons stay dark on the parchment button. The class is repeated on purpose: it
+   has to outweigh the icon list above, which would paint them parchment too. */
+html[data-theme="dark"] .btn--primary.btn--primary.btn--primary.btn--primary img {
   filter: brightness(0) invert(0.08);
+}
+
+/* ...and turn light while the dark green download fill runs under them */
+html[data-theme="dark"] .btn--primary.btn--primary.btn--primary.is-loading:not(.is-resetting) img {
+  filter: brightness(0) invert(0.9);
+}
+
+html[data-theme="dark"] .btn--primary:not(.is-loading) .book__size {
+  color: #57554d;
+}
+
+/* Outline buttons fill with a deep green in dark mode, so their arrow stays light */
+html[data-theme="dark"] .btn--secondary-on-dark:is(:hover, :active) img {
+  filter: brightness(0) invert(0.9);
 }

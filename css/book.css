@@ -330,7 +330,8 @@
 
 /* The text and icon turn dark as the light green reaches them */
 .btn--primary.download-fill {
-  transition: color var(--motion-slow) var(--motion-ease);
+  transition: color var(--motion-slow) var(--motion-ease),
+    background-color var(--motion-slow) var(--motion-ease);
 }
 
 .btn--primary.download-fill.is-loading:not(.is-resetting) {

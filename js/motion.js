@@ -39,7 +39,7 @@
   const EDGE = 10;        // how many words are part-filled at once: a soft front, not a hard line
   const CATCH_UP = 3.5;   // how quickly the fill closes the gap to the scroll, per second
   const MIN_TIME = 1.6;   // seconds, the least the whole paragraph takes to fill, however fast the scroll
-  const HOLD = 0.9;       // scroll held for the fill, in screen heights
+  const HOLD = 0.45;      // scroll held for the fill, in screen heights
   const DONE_AT = 0.8;    // the fill completes at this share of the hold; the rest shows the full text
 
   function setupFill(block) {

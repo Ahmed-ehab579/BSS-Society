@@ -69,6 +69,17 @@
   }
 }
 
+/* Large touch screens (a big iPad on its side) can't hover: the card is always open */
+@media (min-width: 1200px) and (hover: none) {
+  .benefit-card__content {
+    transform: none;
+  }
+
+  .benefit-card__icon {
+    transform: scale(0.695);
+  }
+}
+
 /* Below 1200px: compact cards with everything visible */
 @media (max-width: 1199px) {
   .benefit-card {

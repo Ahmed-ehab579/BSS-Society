@@ -1,5 +1,5 @@
 // Start Here journey: renders each card from the saved progress (locked, available, in progress,
-// completed), keeps the connector segments in step, and runs the cursor badges (mouse only).
+// completed), keeps the connector segments in step, and runs the cursor badge (mouse only).
 (function () {
   const journey = document.querySelector(".journey");
   const P = window.BSSProgress;
@@ -14,7 +14,7 @@
     `<div class="journey-card__body"><span class="journey-card__number" aria-hidden="true">0${topic.id}</span><h3 class="journey-card__title">${escape(topic.title)}</h3>${inner}</div>`;
 
   // Topics go in order: a locked card points at the first topic that is not completed yet (not at
-  // the step just before it). "Unlock this article anyway" opens only that card: it is then active,
+  // the step just before it). "Unlock anyway" opens only that card: it is then active,
   // but its pin stays gray until the reader opens it (blue) or its turn comes.
   function locked(topic, target) {
     const previous = target;
@@ -29,7 +29,7 @@
         </div>
         <div class="journey-card__locked-actions">
           <a class="btn btn--primary btn--regular" href="${articleUrl(previous.id)}">Go to Topic ${previous.id}</a>
-          <button class="btn btn--secondary btn--regular journey-card__unlock" type="button" data-unlock="${topic.id}">Unlock this article anyway</button>
+          <button class="btn btn--secondary btn--regular journey-card__unlock" type="button" data-unlock="${topic.id}">Unlock anyway</button>
         </div>
       </div>
     </div>`;
@@ -212,12 +212,11 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
   new ResizeObserver(refit).observe(journey.closest(".section-panel") || journey);
 
-  // Cursor badges (mouse only): "Start reading" over an available card, "Locked" over a locked
-  // card. The locked badge hides over the card's two buttons and returns on the rest of the card.
+  // Cursor badge (mouse only): "Start reading" over the photo of an available card, where it covers no
+  // text. A locked card needs none: hovering it already shows the lock, the reason and two buttons.
   const readBadge = journey.querySelector('[data-badge="read"]');
-  const lockedBadge = journey.querySelector('[data-badge="locked"]');
   const pointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
-  if (!readBadge || !lockedBadge) return;
+  if (!readBadge) return;
 
   const OFFSET = 6;
   let frame;
@@ -226,21 +225,17 @@
 
   function place() {
     frame = null;
-    const move = `translate(${x + OFFSET}px, ${y + OFFSET}px)`;
-    readBadge.style.transform = move;
-    lockedBadge.style.transform = move;
+    readBadge.style.transform = `translate(${x + OFFSET}px, ${y + OFFSET}px)`;
   }
 
   function badgeFor(target) {
     if (!target.closest) return null;
-    if (target.closest('.journey__step[data-state="active"] a.journey-card')) return readBadge;
-    if (target.closest(".journey-card.is-locked") && !target.closest(".journey-card__locked-actions")) return lockedBadge;
+    if (target.closest('.journey__step[data-state="active"] a.journey-card .journey-card__media')) return readBadge;
     return null;
   }
 
   function hideBadges() {
     readBadge.classList.remove("is-visible");
-    lockedBadge.classList.remove("is-visible");
   }
 
   function track(event) {
@@ -248,7 +243,7 @@
     x = event.clientX;
     y = event.clientY;
     const active = badgeFor(event.target);
-    [readBadge, lockedBadge].forEach((badge) => badge.classList.toggle("is-visible", badge === active));
+    readBadge.classList.toggle("is-visible", Boolean(active));
     if (active && !frame) frame = requestAnimationFrame(place);
   }
 

@@ -578,7 +578,7 @@
 }
 
 .audio-player__length {
-  color: var(--color-neutral-400);
+  color: var(--text-muted);
 }
 
 .audio-player__timeline {
@@ -638,7 +638,7 @@
   padding-left: var(--scale-300);
   font-size: var(--body-m-size);
   line-height: var(--body-m-line);
-  color: var(--color-neutral-400);
+  color: var(--text-muted);
 }
 
 /* The length under the bar, the 15-second skips and the scrolling title: phones only */
@@ -1030,6 +1030,12 @@
   cursor: pointer;
   pointer-events: auto;
   -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--motion-base) var(--motion-ease), visibility var(--motion-base);
+}
+
+.help-fab.is-away {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .help-fab img {

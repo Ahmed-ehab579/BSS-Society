@@ -125,7 +125,7 @@
     if (frame === null) frame = requestAnimationFrame(update);
   }
 
-  // A locked topic has to be unlocked from the path first ("Unlock this article anyway"). Checked before
+  // A locked topic has to be unlocked from the path first ("Unlock anyway"). Checked before
   // anything starts listening, so nothing runs on a page that is about to leave.
   if (P && !P.info(topicId).unlocked) {
     window.location.replace("start-here.html");
@@ -345,6 +345,8 @@
   const heading = document.querySelector(".article-section__heading");
   if (!rail || !heading) return;
   const fab = rail.querySelector(".help-fab");
+  const checkin = document.querySelector("[data-checkin]");
+  const overlaps = (a, b) => a.top < b.bottom && a.bottom > b.top && a.left < b.right && a.right > b.left;
   let frame = null;
 
   function place() {
@@ -352,11 +354,15 @@
     rail.style.transform = "";
     const gap = heading.getBoundingClientRect().top - fab.getBoundingClientRect().top;
     if (gap > 0) rail.style.transform = `translateY(${gap}px)`;
+    // Steps aside while it would sit on the answers of "Did everything make sense?"
+    const over = checkin && !checkin.hidden && overlaps(fab.getBoundingClientRect(), checkin.getBoundingClientRect());
+    fab.classList.toggle("is-away", Boolean(over));
   }
 
   const request = () => { frame ||= requestAnimationFrame(place); };
   window.addEventListener("scroll", request, { passive: true });
   window.addEventListener("resize", request);
+  if (checkin && "ResizeObserver" in window) new ResizeObserver(request).observe(checkin);   // it opens and changes size
   place();
 })();
 

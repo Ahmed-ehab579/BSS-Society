@@ -11,7 +11,7 @@
 
   const TIPS = {
     path: { title: "One topic at a time", text: "Read a topic to unlock the next. Your progress is kept on this device." },
-    listen: { title: "Prefer to listen?", text: "Play the article here. Finishing the audio counts as reading it." },
+    listen: { beside: true, title: "Prefer to listen?", text: "Play the article here. Finishing the audio counts as reading it." },
     ask: { title: "Question about this part?", text: "Press ? to ask us. The section you are reading is attached for you." },
     read: { title: "Finished?", text: "Mark as read to unlock your next topic." },
     steps: { title: "Go at your own pace", text: "Every step is open. Start with the one you need most." },
@@ -131,6 +131,15 @@
     const top = under ? r.bottom + gap : r.top - gap - h;
     const centre = r.left + r.width / 2;
     const left = Math.min(Math.max(centre - width / 2, margin), vw - margin - width);
+    // No room under it: this one goes to the right, so it never covers the title above
+    const beside = TIPS[current.id].beside && !below && r.right + gap + width <= vw - margin;
+    el.classList.toggle("is-beside", Boolean(beside));
+    if (beside) {
+      el.classList.remove("is-above");
+      el.style.top = `${Math.round(Math.min(r.top + r.height / 2 - h / 2, window.innerHeight - margin - h))}px`;
+      el.style.left = `${Math.round(r.right + gap)}px`;
+      return;
+    }
     el.style.top = `${Math.round(top)}px`;
     el.style.left = `${Math.round(left)}px`;
     el.classList.toggle("is-above", !under);

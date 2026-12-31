@@ -58,6 +58,8 @@
 
 .tip.is-above .tip__arrow { top: auto; bottom: -6px; }
 
+.tip.is-beside .tip__arrow { top: calc(50% - 6px); left: -6px; }
+
 .tip__title,
 .tip__text { margin: 0; }
 

@@ -116,16 +116,18 @@
     words: normalize(`${language.name} ${language.english || ""} ${language.terms}`).split(/\s+/),
   }));
 
-  // Marks the picked row, and says so plainly when that language isn't ready yet
+  // Marks the picked row. A language that isn't ready is never ticked: the tick stays on the language the
+  // site is in, and the hint says why
   function select(code) {
-    selected = code;
+    const language = LANGUAGES.find((entry) => entry.code === code);
+    if (language.available) selected = code;
+    else selected = current;
     items.forEach((item) => {
       const row = item.querySelector(".language-row");
-      const isSelected = item.dataset.code === code;
+      const isSelected = item.dataset.code === selected;
       row.classList.toggle("is-selected", isSelected);
       row.setAttribute("aria-checked", String(isSelected));
     });
-    const language = LANGUAGES.find((entry) => entry.code === code);
     hint.textContent = language.available ? "" : `${language.english || language.name} is coming soon. The site stays in English for now.`;
     tabStop();
   }
@@ -261,7 +263,7 @@
     const item = event.target.closest("[data-code]");
     if (!item) return;
     select(item.dataset.code);
-    if (isDropdown && LANGUAGES.find((language) => language.code === selected).available) {
+    if (isDropdown && selected === item.dataset.code) {
       current = selected;
       close();
     }
