@@ -3,6 +3,7 @@
 // - Plays when the homepage is opened or refreshed, not when coming back to it from another page of the site.
 //   (Not "once per visit": phones keep tabs open for weeks, so it would almost never be seen again.)
 //   index.html?intro always plays it, for review.
+// - A refresh starts the page again from the top, wherever the reader was, so the intro always plays.
 // - A click, tap, key or scroll hurries it to the end; nothing is blocked while it plays.
 // - Never with reduced motion. If anything goes wrong, the page simply shows.
 // Load it in <head> without defer, so the page does not flash before the logo.
@@ -18,10 +19,27 @@
   let inside = false;
   try { inside = new URL(document.referrer).origin === location.origin; } catch (error) { /* no referrer */ }
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce || !Element.prototype.animate || location.hash) return;
+  if (reduce || !Element.prototype.animate) return;
   const entry = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
   const how = entry ? entry.type : "navigate";   // navigate, reload or back_forward
-  if (!review && (how === "back_forward" || (inside && how !== "reload"))) return;
+  const reload = how === "reload";
+  if (location.hash && !reload) return;   // a link to a section goes straight there
+  if (!review && (how === "back_forward" || (inside && !reload))) return;
+
+  // A refresh would bring back the old scroll position, or jump to the #section, and skip the intro.
+  // Safari obeys scrollRestoration here; Chrome has already chosen the old position, so the page is put
+  // back at the top while it loads, unless the visitor scrolls.
+  let holding = reload;
+  const toTop = () => { if (holding && window.scrollY > 0) window.scrollTo({ top: 0, behavior: "instant" }); };
+  if (reload) {
+    if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+    history.scrollRestoration = "manual";
+    window.addEventListener("pagehide", () => { history.scrollRestoration = "auto"; });   // for the back button
+    const release = () => { holding = false; window.removeEventListener("scroll", toTop); };
+    window.addEventListener("scroll", toTop, { passive: true });
+    ["pointerdown", "keydown", "wheel", "touchmove"].forEach((name) => window.addEventListener(name, release, { once: true, passive: true }));
+    window.addEventListener("load", () => setTimeout(release, 400), { once: true });
+  }
 
   root.classList.add("intro-on", "intro-played");
   const show = () => root.classList.remove("intro-on");
@@ -30,6 +48,7 @@
   function play() {
     const brand = document.querySelector(".site-header .brand");
     const hero = document.querySelector(".hero");
+    toTop();
     if (!brand || !hero || window.scrollY > 0) { clearTimeout(safety); show(); return; }
 
     const vw = root.clientWidth;
@@ -90,7 +109,10 @@
     }
     document.querySelectorAll("main > :not(.hero)").forEach((el) => move(el, [{ opacity: 0 }, { opacity: 1 }], 2400, 700, "ease-out"));
 
-    const hurry = () => animations.forEach((animation) => animation.updatePlaybackRate(6));
+    const hurry = (event) => {
+      if (event.type === "scroll" && holding) return;   // the browser's own scrolling, not the visitor's
+      animations.forEach((animation) => animation.updatePlaybackRate(6));
+    };
     const events = ["pointerdown", "keydown", "wheel", "touchmove", "scroll"];
     events.forEach((name) => window.addEventListener(name, hurry, { passive: true }));
 

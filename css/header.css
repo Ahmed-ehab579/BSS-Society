@@ -173,9 +173,10 @@
   }
 
   /* Desktop order: the links, Saved, the world icon, then Contact Us at the edge. Contact Us is in the
-     markup twice: this one after the icons (so Tab follows what's on screen), and one inside the
+     markup twice: this one after the icons (so Tab follows what's on screen), and a link inside the
      phone menu. Each screen size shows only its own. */
-  .site-nav__cta--menu {
+  .site-nav__cta--menu,
+  .site-nav__item--menu {   /* the phone menu's own "Start here" button and "Contact us" link */
     display: none;
   }
 
@@ -414,7 +415,7 @@
     align-items: stretch;
     justify-content: space-between;
     gap: var(--scale-600);
-    padding: calc(var(--header-height) + 3vh) var(--gutter) calc(var(--scale-800) + env(safe-area-inset-bottom));
+    padding: calc(var(--header-height) + 1.5vh) var(--gutter) calc(var(--scale-800) + env(safe-area-inset-bottom));
     background: var(--color-page-bg);
     overflow: hidden auto;
     overscroll-behavior: contain;
@@ -442,7 +443,8 @@
   .site-header.is-menu-open .site-nav__links > :nth-child(3) { animation-delay: 250ms; }
   .site-header.is-menu-open .site-nav__links > :nth-child(4) { animation-delay: 305ms; }
   .site-header.is-menu-open .site-nav__links > :nth-child(5) { animation-delay: 360ms; }
-  .site-header.is-menu-open .site-nav__cta { animation-delay: 415ms; }
+  .site-header.is-menu-open .site-nav__links > :nth-child(6) { animation-delay: 415ms; }
+  .site-header.is-menu-open .site-nav__cta { animation-delay: 470ms; }
 
   @keyframes menu-item-slide {
     from { translate: 56px 0; }
@@ -460,11 +462,11 @@
 
   .site-nav__link {
     align-items: flex-start;
-    height: clamp(52px, 10.2vh, 88px);
+    height: clamp(50px, 9.4vh, 84px);
     font-size: clamp(24px, calc(min(9.8vw, 5vh) - 3px), 39px);   /* fits the width and the height of the phone */
     line-height: 1.1;
+    font-weight: 300;   /* light, so the page you are on (bold) stands out */
     letter-spacing: -0.4px;
-    text-transform: uppercase;   /* the same voice as the page headlines */
   }
 
   .site-nav__link::after {
@@ -476,7 +478,7 @@
     font-weight: 600;
   }
 
-  /* Contact Us: full width, large button sizing, same outline style */
+  /* Start here: full width, large button sizing */
   .site-nav__cta {
     flex-shrink: 0;
     width: 100%;
