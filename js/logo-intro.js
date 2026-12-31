@@ -1,11 +1,12 @@
 // Homepage intro (css/logo-intro.css): the logo opens like a book, its name appears, and it travels to its place
 // in the header while the page arrives. About 3 seconds.
-// - Once per visit, and only when the visit starts on the homepage. index.html?intro always plays it (for review).
+// - Plays when the homepage is opened or refreshed, not when coming back to it from another page of the site.
+//   (Not "once per visit": phones keep tabs open for weeks, so it would almost never be seen again.)
+//   index.html?intro always plays it, for review.
 // - A click, tap, key or scroll hurries it to the end; nothing is blocked while it plays.
 // - Never with reduced motion. If anything goes wrong, the page simply shows.
 // Load it in <head> without defer, so the page does not flash before the logo.
 (function () {
-  const KEY = "bss.intro";
   const root = document.documentElement;
   const PAGE = "M0 235C0 182 12.5 143 40 154C168 205.5 346 345 413 489C421.19 506.42 426.52 524.21 430 542.44C433.48 524.21 438.81 506.42 447 489C514 345 692 205.5 820 154C847.5 143 860 182 860 235L860 346Q860 347.29 859.51 348.49Q859.01 349.68 858.1 350.6Q857.18 351.51 855.99 352.01Q854.79 352.5 853.5 352.5Q852.21 352.5 851.01 352.01Q849.82 351.51 848.9 350.6Q847.99 349.68 847.49 348.49Q847 347.29 847 346L847 235Q847 195.36 838.4 175.71Q835.01 167.95 831.3 165.79Q828.96 164.43 824.85 166.06L824.83 166.07Q777.31 185.19 724.08 218.81Q669.42 253.34 619.11 296.66Q565.82 342.55 525.58 391.41Q482.28 444 458.77 494.53Q443.96 526.03 439.36 567.92Q436.5 593.96 436.5 650L436.5 1030Q436.5 1035.8 437.27 1040L435.84 1040C433.05 1059.42 421.29 1068.83 398 1061.5C370 1052 335 1033 303 1013C182 936 0 790 0 630L0 235Z";
   const LEAVES = ["M394 164C344 103 271 37 187 0C186 17 185.5 35 186 52C228 72 292 117 345 167C403 222 428 260 435 283C435 250 421 197 394 164Z", "M407 297C352 203 205 108 106 48C103 64 103 88 104 110C205 180 306 248 381 337C412 372 419 395 424 419C427 394 432 340 407 297Z"];
@@ -14,13 +15,13 @@
   const SOFT = "cubic-bezier(.45,0,.15,1)";
 
   const review = new URLSearchParams(location.search).has("intro");
-  let seen = false;
-  try { seen = Boolean(sessionStorage.getItem(KEY)); } catch (error) { seen = true; }   // cannot remember: do not repeat it
   let inside = false;
   try { inside = new URL(document.referrer).origin === location.origin; } catch (error) { /* no referrer */ }
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce || !Element.prototype.animate || location.hash) return;
-  if (!review && (seen || inside)) return;
+  const entry = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+  const how = entry ? entry.type : "navigate";   // navigate, reload or back_forward
+  if (!review && (how === "back_forward" || (inside && how !== "reload"))) return;
 
   root.classList.add("intro-on", "intro-played");
   const show = () => root.classList.remove("intro-on");
@@ -90,7 +91,7 @@
     document.querySelectorAll("main > :not(.hero)").forEach((el) => move(el, [{ opacity: 0 }, { opacity: 1 }], 2400, 700, "ease-out"));
 
     const hurry = () => animations.forEach((animation) => animation.updatePlaybackRate(6));
-    const events = ["pointerdown", "keydown", "wheel", "touchmove"];
+    const events = ["pointerdown", "keydown", "wheel", "touchmove", "scroll"];
     events.forEach((name) => window.addEventListener(name, hurry, { passive: true }));
 
     Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
@@ -99,7 +100,6 @@
       show();
       logo.remove();
       animations.forEach((animation) => animation.cancel());
-      try { sessionStorage.setItem(KEY, "1"); } catch (error) { /* storage unavailable */ }
     });
   }
 
