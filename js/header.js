@@ -1,12 +1,12 @@
 // Site header: hide on scroll down, reveal on scroll up or when scrolling stops.
-// Mobile menu toggle with backdrop.
+// Phone menu: a full-screen menu that slides in from the right.
 (function () {
   const header = document.querySelector(".site-header");
   if (!header) return;
 
   const toggle = header.querySelector(".menu-toggle");
   const nav = header.querySelector(".site-nav");
-  const backdrop = document.querySelector(".menu-backdrop");
+  const behind = document.querySelectorAll("main, footer");
   const menuQuery = window.matchMedia("(max-width: 899px)");
   const STOP_DELAY = 250;
   const SCROLL_THRESHOLD = 4;
@@ -34,17 +34,17 @@
   function setMenu(open) {
     header.classList.toggle("is-menu-open", open);
     document.documentElement.classList.toggle("is-menu-open", open);
-    backdrop.classList.toggle("is-visible", open);
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    // Closed dropdown links must not be reachable by keyboard.
+    // Closed menu links must not be reachable by keyboard, nor the page covered by the open menu.
     nav.inert = menuQuery.matches && !open;
+    behind.forEach((part) => { part.inert = open; });
     if (open) header.classList.remove("is-hidden");
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  // The menu button sits after the bookmark and world icons, where it is on screen, so the dropdown
+  // The menu button sits after the bookmark and world icons, where it is on screen, so the menu
   // comes before it in the markup: opened from the keyboard, the focus moves to the first link.
   toggle.addEventListener("click", (event) => {
     const open = !isMenuOpen();
@@ -52,11 +52,17 @@
     if (open && event.detail === 0) nav.querySelector("a")?.focus();   // detail 0: Enter or Space
   });
 
-  backdrop.addEventListener("click", () => setMenu(false));
-
+  // A link on this page closes the menu. A link to another page leaves it open until that page shows, so
+  // the page being left does not flash by; back from the browser's cache, it is closed again.
   nav.addEventListener("click", (event) => {
-    if (event.target.closest("a")) setMenu(false);
+    const link = event.target.closest("a");
+    if (!link) return;
+    const page = (url) => url.origin + url.pathname.replace(/index\.html$/, "") + url.search;
+    const newTab = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+    if (newTab || page(link) === page(location)) setMenu(false);
   });
+
+  window.addEventListener("pageshow", (event) => { if (event.persisted) setMenu(false); });
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && isMenuOpen()) {
